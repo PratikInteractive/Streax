@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Slider — exactly 5 visible</title>
+
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/swiper@9/swiper-bundle.min.css"
+    />
+
+    <style>
+      body {
+        margin: 0;
+        font-family: "Georgia", serif;
+        background: #fbfbf6;
+        color: #2b2b2b;
+      }
+
+      /* Swiper base */
+      .ideas-inspire-slider {
+        padding-top: 6px;
+        padding-bottom: 36px;
+        position: relative;
+        overflow: hidden !important;
+        padding: 70px 0px;
+      }
+
+      /* Desktop: 5 slides */
+      @media (min-width: 1024px) {
+        .ideas-inspire-slider-slide {
+          width: calc(
+            (100% - (4 * 26px)) / 5
+          ) !important; /* replaced var(--gap-desktop) */
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
+      }
+
+      /* Tablet: 3 slides */
+      @media (min-width: 640px) and (max-width: 1023px) {
+        .ideas-inspire-slider-slide {
+          width: calc(
+            (100% - (2 * 18px)) / 3
+          ) !important; /* replaced var(--gap-tablet) */
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
+      }
+
+      /* Mobile */
+      @media (max-width: 639px) {
+        .ideas-inspire-slider-slide {
+          width: calc(100% - 64px) !important;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
+      }
+
+      /* Card */
+      .ideas-inspire-slider-card {
+        width: 100%;
+        height: 520px;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 8px 26px rgba(20, 20, 20, 0.1);
+        background: #fff;
+        display: block;
+        position: relative;
+        transform-origin: center center;
+        transition: none;
+        opacity: 1;
+        transition: transform 0.3s ease;
+      }
+
+      .ideas-inspire-slider-slide.swiper-slide-active
+        .ideas-inspire-slider-card {
+        transform: scale(1.06);
+      }
+
+      .ideas-inspire-slider-card .slide-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .ideas-inspire-slider-overlay {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 86px;
+        width: 200px;
+        height: 48px;
+        background: white;
+        border-radius: 4px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      }
+
+      /* Pagination */
+      .ideas-inspire-slider .swiper-pagination-bullet {
+        background: rgba(0, 0, 0, 0.15);
+        width: 10px;
+        height: 10px;
+        opacity: 1;
+      }
+
+      .ideas-inspire-slider .swiper-pagination-bullet-active {
+        background: #222;
+      }
+
+      /* Navigation arrows */
+      .ideas-inspire-slider .swiper-button-next,
+      .ideas-inspire-slider .swiper-button-prev {
+        width: 48px;
+        height: 48px;
+        background: rgba(255, 255, 255, 0.94);
+        border-radius: 9999px;
+        box-shadow: 0 6px 18px rgba(20, 20, 20, 0.08);
+        color: #333;
+        top: 42%;
+      }
+
+      /* CTA */
+      .ideas-inspire-slider-section .cta {
+        margin-top: 16px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .ideas-inspire-slider-section .btn-viewall {
+        background: #ffd050;
+        border: none;
+        padding: 12px 22px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        min-width: 120px;
+      }
+
+      .ideas-inspire-slider-section .follow-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 6px;
+        color: #333;
+      }
+    </style>
+  </head>
+
+  <body>
+    <section class="section-padding ideas-inspire-slider-section">
+      <div class="headingBlock text-center">
+        <h2 class="section-heading">Ideas to Inspire You</h2>
+      </div>
+
+      <div class="container-w95-overflow">
+        <div
+          class="swiper ideas-inspire-slider"
+          aria-label="Inspiration slider"
+        >
+          <div class="swiper-wrapper">
+            <!-- Slides -->
+            <div class="swiper-slide ideas-inspire-slider-slide">
+              <div class="ideas-inspire-slider-card">
+                <img
+                  class="slide-img"
+                  src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=1200&q=80&auto=format&fit=crop"
+                  alt=""
+                />
+                <div class="ideas-inspire-slider-overlay"></div>
+              </div>
+            </div>
+
+            <div class="swiper-slide ideas-inspire-slider-slide">
+              <div class="ideas-inspire-slider-card">
+                <img
+                  class="slide-img"
+                  src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=1200&q=80&auto=format&fit=crop"
+                  alt=""
+                />
+                <div class="ideas-inspire-slider-overlay"></div>
+              </div>
+            </div>
+
+            <div class="swiper-slide ideas-inspire-slider-slide">
+              <div class="ideas-inspire-slider-card">
+                <img
+                  class="slide-img"
+                  src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=1200&q=80&auto=format&fit=crop"
+                  alt=""
+                />
+                <div class="ideas-inspire-slider-overlay"></div>
+              </div>
+            </div>
+
+            <div class="swiper-slide ideas-inspire-slider-slide">
+              <div class="ideas-inspire-slider-card">
+                <img
+                  class="slide-img"
+                  src="https://images.unsplash.com/photo-1519741497850-8f7a0f2a7f1b?w=1200&q=80&auto=format&fit=crop"
+                  alt=""
+                />
+                <div class="ideas-inspire-slider-overlay"></div>
+              </div>
+            </div>
+
+            <div class="swiper-slide ideas-inspire-slider-slide">
+              <div class="ideas-inspire-slider-card">
+                <img
+                  class="slide-img"
+                  src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=1200&q=80&auto=format&fit=crop"
+                  alt=""
+                />
+                <div class="ideas-inspire-slider-overlay"></div>
+              </div>
+            </div>
+
+            <div class="swiper-slide ideas-inspire-slider-slide">
+              <div class="ideas-inspire-slider-card">
+                <img
+                  class="slide-img"
+                  src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=1200&q=80&auto=format&fit=crop"
+                  alt=""
+                />
+                <div class="ideas-inspire-slider-overlay"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-pagination"></div>
+          <div class="swiper-button-next"></div>
+          <div class="swiper-button-prev"></div>
+        </div>
+
+        <div class="cta">
+          <button class="btn-viewall">View All</button>
+          <div class="follow-row">
+            <a class="follow-text" href="#">Follow on</a>
+            <svg
+              class="yt-icon"
+              viewBox="0 0 24 16"
+              xmlns="http://www.w3.org/2000/svg"
+              width="34"
+              height="20"
+            >
+              <rect width="24" height="16" rx="3" fill="#FF0000" />
+              <path d="M9.5 4v8l6-4-6-4z" fill="#fff" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script src="https://unpkg.com/swiper@9/swiper-bundle.min.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const slides = document.querySelectorAll(
+          ".ideas-inspire-slider .swiper-slide"
+        );
+        const slideCount = slides.length;
+
+        const swiper = new Swiper(".ideas-inspire-slider", {
+          slidesPerView: "auto",
+          centeredSlides: true,
+          centeredSlidesBounds: true,
+
+          breakpoints: {
+            0: { spaceBetween: 16 },
+            640: { spaceBetween: 18 },
+            1024: { spaceBetween: 26 },
+          },
+
+          loop: slideCount > 1,
+          loopedSlides: Math.max(slideCount, 20),
+          loopAdditionalSlides: 8,
+
+          autoplay: {
+            delay: 3000,
+            disableOnInteraction: false,
+          },
+
+          pagination: { el: ".swiper-pagination", clickable: true },
+          navigation: {
+            nextEl: ".swiper-button-next",
+            prevEl: ".swiper-button-prev",
+          },
+
+          on: {
+            init() {
+              this.update();
+            },
+            imagesReady() {
+              this.update();
+            },
+          },
+
+          keyboard: { enabled: true, onlyInViewport: true },
+        });
+      });
+    </script>
+  </body>
+</html>

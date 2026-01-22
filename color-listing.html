@@ -318,9 +318,9 @@
     </section>
 
 
-    <section class="section-padding">
+    <section class="section-padding pt-0">
 
-        <div class="container">
+        <div class="container-w90">
             <div class="page-container">
                 <!-- Breadcrumb -->
                 <nav class="breadcrumb">
@@ -361,14 +361,80 @@
                             </div>
                         </div>
 
-                        <div class="filter-group">
+                        <!-- <div class="filter-group">
                             <h4>Price</h4>
                             <input id="priceRangeDesktop" type="range" min="0" max="1000" value="500" />
                             <div class="price-range">
                                 <span id="priceValueDesktop">₹500</span>
                                 <span>₹1000</span>
                             </div>
-                        </div>
+                        </div> -->
+<div class="filter-group">
+    <h4>Price</h4>
+
+    <!-- your previous single slider replaced with two -->
+    <input type="range" id="minRange" min="0" max="5000" value="1114">
+    <input type="range" id="maxRange" min="0" max="5000" value="3668">
+
+    <!-- single visible bar -->
+    <div id="trackBar"></div>
+
+    <div class="price-range">
+        <span id="minPrice">₹1,114</span>
+        <span id="maxPrice">₹3,668</span>
+    </div>
+</div>
+
+<script> 
+    const minRange = document.getElementById("minRange");
+const maxRange = document.getElementById("maxRange");
+const minPrice = document.getElementById("minPrice");
+const maxPrice = document.getElementById("maxPrice");
+const trackBar = document.getElementById("trackBar");
+
+const gap = 50;
+const maxVal = +minRange.max;
+
+function updateSlider(e) {
+    let minVal = +minRange.value;
+    let maxVal2 = +maxRange.value;
+
+    if (maxVal2 - minVal < gap) {
+        if (e.target === minRange) minRange.value = maxVal2 - gap;
+        else maxRange.value = minVal + gap;
+        minVal = +minRange.value;
+        maxVal2 = +maxRange.value;
+    }
+
+    minPrice.textContent = "₹" + minVal.toLocaleString();
+    maxPrice.textContent = "₹" + maxVal2.toLocaleString();
+
+    const p1 = (minVal / maxVal) * 100;
+    const p2 = (maxVal2 / maxVal) * 100;
+
+    trackBar.style.background = `
+        linear-gradient(to right,
+        #c7dfd1 ${p1}%,
+        #0e7143 ${p1}%,
+        #0e7143 ${p2}%,
+        #c7dfd1 ${p2}%)
+    `;
+}
+
+minRange.addEventListener("input", updateSlider);
+maxRange.addEventListener("input", updateSlider);
+updateSlider({target: minRange});
+
+</script>
+
+
+
+
+
+
+
+
+
                     </aside>
 
                     <!-- Product Section -->
@@ -514,8 +580,11 @@
     </section>
 
     <section class="faq-section section-padding">
-        <div class="container">
-            <h2 class="faq-title">Frequently Asked Questions</h2>
+        <div class="container-w90">
+
+            <div class="headingBlock">
+                <h2 class="section-heading">Frequently Asked Questions</h2>
+            </div>
 
             <div class="faq-item active">
                 <button class="faq-question">
@@ -588,8 +657,12 @@
 
     <section class="popular-searches section-padding">
 
-        <div class="container">
-            <h2>Popular Searches</h2>
+        <div class="container-w90">
+
+            <div class="headingBlock">
+            <h2 class="section-heading">Popular Searches</h2>
+        </div> 
+
             <div class="search-tags">
                 <a href="#" class="tag">Streax ammonia-free hair dye</a>
                 <a href="#" class="tag">Best gel hair colour</a>

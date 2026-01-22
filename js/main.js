@@ -115,8 +115,8 @@ document.addEventListener("DOMContentLoaded", function () {
       clickable: true,
     },
     navigation: {
-      nextEl: ".swiper-button-next",
-      prevEl: ".swiper-button-prev",
+      nextEl: ".custom-next",
+      prevEl: ".custom-prev",
     },
   });
 });
@@ -139,8 +139,8 @@ document.addEventListener("DOMContentLoaded", function () {
       clickable: true,
     },
     navigation: {
-      nextEl: ".swiper-button-next",
-      prevEl: ".swiper-button-prev",
+        nextEl: '.custom-next',
+    prevEl: '.custom-prev',
     },
   });
 });
@@ -578,6 +578,52 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 
+
+   document.addEventListener("DOMContentLoaded", () => {
+        const slides = document.querySelectorAll(
+          ".ideas-inspire-slider .swiper-slide"
+        );
+        const slideCount = slides.length;
+
+        const swiper = new Swiper(".ideas-inspire-slider", {
+          slidesPerView: "auto",
+          centeredSlides: true,
+          centeredSlidesBounds: true,
+
+          breakpoints: {
+            0: { spaceBetween: 16 },
+            640: { spaceBetween: 18 },
+            1024: { spaceBetween: 26 },
+          },
+
+          loop: slideCount > 1,
+          loopedSlides: Math.max(slideCount, 20),
+          loopAdditionalSlides: 8,
+
+          autoplay: {
+            delay: 3000,
+            disableOnInteraction: false,
+          },
+
+          pagination: { el: ".swiper-pagination", clickable: true },
+          navigation: {
+            nextEl: ".swiper-button-next",
+            prevEl: ".swiper-button-prev",
+          },
+
+          on: {
+            init() {
+              this.update();
+            },
+            imagesReady() {
+              this.update();
+            },
+          },
+
+          keyboard: { enabled: true, onlyInViewport: true },
+        });
+      });
+      
 // import "@tensorflow/tfjs";
 // import * as bodySegmentation from "@tensorflow-models/body-segmentation";
 // import "@tensorflow/tfjs-backend-webgl";

@@ -1,0 +1,212 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>Dual range single-track</title>
+<style>
+  body { font-family: Arial, sans-serif; padding: 24px; background:#fff; }
+
+  .filter-group {
+    max-width: 380px;
+    padding: 18px;
+    border-radius: 6px;
+    background: #fbf7f1;
+  }
+
+  .filter-group h4 {
+    margin:0 0 10px;
+    font-size: 14px;
+    color: #0b3f1f;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+  }
+
+  .range-wrap {
+    position: relative;
+    height: 38px;    /* room for thumb */
+    margin-bottom: 6px;
+  }
+
+  /* Base input rules */
+  .range-wrap input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 100%;
+    height: 38px;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    z-index: 1; /* below .track so only our track shows */
+    pointer-events: none; /* disable clicks on the whole input except thumb */
+  }
+
+  /* ========== FORCE HIDE native tracks for all engines ========== */
+
+  /* Chrome, Safari, Edge (Blink/WebKit) */
+  .range-wrap input[type="range"]::-webkit-slider-runnable-track {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    background: transparent !important;
+    border: none;
+  }
+
+  /* Firefox */
+  .range-wrap input[type="range"]::-moz-range-track {
+    height: 6px;
+    background: transparent !important;
+    border: none;
+  }
+
+  /* IE / old Edge */
+  .range-wrap input[type="range"]::-ms-track {
+    height: 6px;
+    background: transparent;
+    border: none;
+    color: transparent;
+  }
+  .range-wrap input[type="range"]::-ms-fill-lower,
+  .range-wrap input[type="range"]::-ms-fill-upper {
+    background: transparent;
+    border: none;
+  }
+
+  /* Also hide the focus outlines on the native track areas (extra safety) */
+  .range-wrap input[type="range"]:focus::-webkit-slider-runnable-track { background: transparent; }
+  .range-wrap input[type="range"]:focus::-moz-range-track { background: transparent; }
+
+  /* ========== Thumb styling (keep them interactive) ========== */
+
+  .range-wrap input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    pointer-events: auto; /* allow dragging */
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #0f7a46;
+    border: 4px solid #fbf7f1; /* white-ish ring */
+    box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+    cursor: pointer;
+    position: relative;
+    z-index: 5; /* on top of track */
+  }
+
+  .range-wrap input[type="range"]::-moz-range-thumb {
+    pointer-events: auto;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #0f7a46;
+    border: 4px solid #fbf7f1;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+    cursor: pointer;
+    z-index: 5;
+  }
+
+  /* Ensure the thumbs stack correctly and are clickable */
+  #rangeMin { z-index: 5; }
+  #rangeMax { z-index: 4; }
+
+  /* ========== the single custom visible track ========== */
+  .range-wrap .track {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 6px;
+    border-radius: 6px;
+    background: #e7efe9; /* base track color */
+    z-index: 2; /* above input track (which we hid) but below thumbs */
+    overflow: hidden;
+  }
+
+  .price-range {
+    display:flex;
+    justify-content:space-between;
+    font-size: 13px;
+    color:#0b3f1f;
+    padding-top: 8px;
+  }
+
+  /* small responsive nicety */
+  @media (max-width:420px){
+    .filter-group { max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="filter-group">
+  <h4>PRICE</h4>
+
+  <div class="range-wrap">
+    <input type="range" id="rangeMin" min="0" max="5000" value="1114" />
+    <input type="range" id="rangeMax" min="0" max="5000" value="3668" />
+    <div class="track"></div>
+  </div>
+
+  <div class="price-range">
+    <span id="minPrice">₹1,114</span>
+    <span id="maxPrice">₹3,668</span>
+  </div>
+</div>
+
+<script>
+  const rangeMin = document.getElementById('rangeMin');
+  const rangeMax = document.getElementById('rangeMax');
+  const minPrice = document.getElementById('minPrice');
+  const maxPrice = document.getElementById('maxPrice');
+  const track = document.querySelector('.range-wrap .track');
+
+  const minGap = 50;
+  const RANGE_MAX = Number(rangeMin.max);
+  const fmt = v => '₹' + Number(v).toLocaleString();
+
+  function update(e){
+    let minVal = Number(rangeMin.value);
+    let maxVal = Number(rangeMax.value);
+
+    // enforce minimal gap
+    if (maxVal - minVal < minGap) {
+      if (e && e.target === rangeMin) {
+        rangeMin.value = maxVal - minGap;
+        minVal = Number(rangeMin.value);
+      } else {
+        rangeMax.value = minVal + minGap;
+        maxVal = Number(rangeMax.value);
+      }
+    }
+
+    // update labels
+    minPrice.textContent = fmt(minVal);
+    maxPrice.textContent = fmt(maxVal);
+
+    // compute percentage positions
+    const p1 = (minVal / RANGE_MAX) * 100;
+    const p2 = (maxVal / RANGE_MAX) * 100;
+
+    // paint the single track with filled middle section
+    track.style.background = `linear-gradient(to right,
+      #e7efe9 0%,
+      #e7efe9 ${p1}%,
+      #0f7a46 ${p1}%,
+      #0f7a46 ${p2}%,
+      #e7efe9 ${p2}%,
+      #e7efe9 100%)`;
+  }
+
+  rangeMin.addEventListener('input', update);
+  rangeMax.addEventListener('input', update);
+
+  // initial paint
+  update();
+</script>
+
+</body>
+</html>
